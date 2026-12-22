@@ -1,214 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ID Stamp: watermark your CNIC or ID copy before sharing</title>
+<meta name="description" content="Free tool to watermark a CNIC, passport or ID card copy and black out details before you share it. Runs on your phone. Your photo is never uploaded.">
+<link rel="canonical" href="https://m-hammad-faisal.github.io/id-stamp/">
+<link rel="alternate" hreflang="en" href="https://m-hammad-faisal.github.io/id-stamp/">
+<link rel="alternate" hreflang="ur" href="https://m-hammad-faisal.github.io/id-stamp/ur/">
+<link rel="alternate" hreflang="x-default" href="https://m-hammad-faisal.github.io/id-stamp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ID Stamp: watermark your CNIC or ID copy before sharing">
+<meta property="og:description" content="Free tool to watermark a CNIC, passport or ID card copy and black out details before you share it. Runs on your phone. Your photo is never uploaded.">
+<meta property="og:url" content="https://m-hammad-faisal.github.io/id-stamp/">
+<meta property="og:image" content="https://m-hammad-faisal.github.io/id-stamp/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#b00020">
-<title>ID Stamp: mark your ID copy before you share it</title>
-<style>
-:root{color-scheme:light dark}
-body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:0 0 4px}
-label{display:block;margin:14px 0 4px;font-weight:600}
-input,button{font:inherit;box-sizing:border-box}
-input[type=text],input[type=file],input[type=range]{width:100%}
-input[type=text]{padding:10px}
-button{padding:10px 14px;margin:8px 8px 0 0}
-#view{overflow:auto;border:1px solid #888;margin-top:12px}
-#view:has(.zoom){max-height:75vh}
-canvas{display:block;width:100%;height:auto}
-canvas.zoom{width:250%}
-button[aria-pressed=true]{background:#b00020;color:#fff}
-.note{font-size:.9rem;opacity:.8}
-#error{color:#c00}
-canvas.drawing{touch-action:none;cursor:crosshair;outline:3px solid #b00020}
-</style>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ID Stamp", "url": "https://m-hammad-faisal.github.io/id-stamp/", "description": "Free tool to watermark a CNIC, passport or ID card copy and black out details before you share it. Runs on your phone. Your photo is never uploaded.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PKR"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is my ID photo uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image is processed in your browser and is not sent to any server by this tool."}}, {"@type": "Question", "name": "Can someone remove the black box?", "acceptedAnswer": {"@type": "Answer", "text": "Not from the file you download or share. The hidden pixels are replaced with black. Your original photo is unchanged, so send the stamped copy."}}, {"@type": "Question", "name": "Can someone remove the stamp?", "acceptedAnswer": {"@type": "Answer", "text": "A determined person can, with editing or AI tools. The stamp discourages casual reuse and shows who the copy was meant for."}}, {"@type": "Question", "name": "Will every office accept a stamped or blacked-out copy?", "acceptedAnswer": {"@type": "Answer", "text": "No promise. Ask the recipient what they need to see, and do not hide details they are required to check."}}, {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, after you have opened it once online. You can also add it to your home screen."}}, {"@type": "Question", "name": "What files can I use?", "acceptedAnswer": {"@type": "Answer", "text": "JPG and PNG photos and screenshots. PDF files are not supported."}}]}]}</script>
 </head>
 <body>
-<h1>ID Stamp <span lang="ur" dir="rtl">— شناختی کاپی پر مہر</span></h1>
-<p class="note">Your photo stays on this device. Nothing is uploaded.<br><span lang="ur" dir="rtl">آپ کی تصویر اسی فون پر رہتی ہے، کہیں اپلوڈ نہیں ہوتی۔</span></p>
-
-<label for="file">1. Front of your ID · <span lang="ur">سامنے والا حصہ</span></label>
+<nav><strong>ID Stamp</strong><span><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="ur/" lang="ur" hreflang="ur">اردو</a></span></nav>
+<h1>Watermark your ID copy before you share it</h1>
+<p class="note">Your photo stays on this device. Nothing is uploaded.</p>
+<label for="file">1. Front of your ID</label>
 <input id="file" type="file" accept="image/*">
-<label for="back">Back (optional) · <span lang="ur">پچھلا حصہ</span></label>
+<label for="back">Back (optional)</label>
 <input id="back" type="file" accept="image/*">
 <p id="error" role="alert"></p>
-
-<label for="who">2. Who is it for, and why? · <span lang="ur">کس کے لیے؟</span></label>
+<label for="who">2. Who is this copy for?</label>
 <input id="who" type="text" dir="auto" maxlength="80" placeholder="XYZ Rentals">
 <div id="purposes"><button type="button" aria-pressed="false">Rent</button><button type="button" aria-pressed="false">SIM</button><button type="button" aria-pressed="false">Job</button><button type="button" aria-pressed="false">Bank</button></div>
-
+<details><summary>Adjust the stamp</summary>
 <label for="strength">Stamp strength</label>
 <input id="strength" type="range" min="20" max="80" value="45">
 <label for="size">Stamp size</label>
 <input id="size" type="range" min="20" max="50" value="32">
-
+</details>
 <div id="editor" hidden>
-<p><strong>3. To hide details, tap the button, then drag on the image.</strong></p>
-<button id="box" type="button" aria-pressed="false">Add black box</button><br>
+<p><strong>3. To hide details, tap the button and drag on the image. Drag a box to move it, or its white corner to resize.</strong></p>
+<button id="box" type="button" aria-pressed="false">Add black box</button>
 <button id="zoom" type="button" aria-pressed="false">Zoom in to check</button>
-<div id="view"><canvas id="canvas"></canvas></div>
-<button id="undo" type="button">Undo black box</button>
+<div id="view" dir="ltr"><canvas id="canvas"></canvas></div>
+<button id="undo" type="button">Remove last box</button>
 <button id="save" type="button">Download</button>
 <button id="share" type="button" hidden>Share</button>
+<button id="restart" type="button">Start over</button>
 </div>
-
 <p class="note">A stamp makes misuse harder. It cannot make it impossible. Check the image before you send it.</p>
-<script>
-const $ = id => document.getElementById(id);
-const canvas = $('canvas'), ctx = canvas.getContext('2d');
-let front = null, back = null, boxes = [], start = null, draft = null, purpose = '';
-
-function stampText() {
-  const who = $('who').value.trim();
-  const date = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
-  return who ? ['Only for ' + who, purpose, date].filter(Boolean).join(' · ') : '';
-}
-
-function render() {
-  if (!front) return;
-  const w = canvas.width, h = canvas.height;
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, w, h);
-  let top = 0;
-  for (const img of [front, back]) {
-    if (!img) continue;
-    const ih = Math.round(img.height * w / img.width);
-    ctx.drawImage(img, 0, top, w, ih);
-    top += ih + GAP;
-  }
-  const text = stampText();
-  if (text) {
-    const size = Math.max(14, Math.round(w / (62 - $('size').value)));
-    ctx.save();
-    ctx.font = `bold ${size}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.globalAlpha = $('strength').value / 100;
-    ctx.lineWidth = size / 8;
-    ctx.strokeStyle = '#fff';
-    ctx.fillStyle = '#b00020';
-    ctx.translate(w / 2, h / 2);
-    ctx.rotate(-Math.PI / 7);
-    const stepX = ctx.measureText(text).width + size * 2, stepY = size * 3.5;
-    const reach = Math.hypot(w, h) / 2;
-    for (let y = -reach, row = 0; y <= reach; y += stepY, row++) {
-      for (let x = -reach - (row % 2) * stepX / 2; x <= reach + stepX; x += stepX) {
-        ctx.strokeText(text, x, y);
-        ctx.fillText(text, x, y);
-      }
-    }
-    ctx.restore();
-  }
-  ctx.fillStyle = '#000';
-  for (const b of draft ? [...boxes, draft] : boxes) ctx.fillRect(b.x, b.y, b.w, b.h);
-}
-
-const GAP = 24;
-
-function layout() {
-  boxes = []; setDrawing(false);
-  if (!front) { $('editor').hidden = true; return; }
-  const list = [front, back].filter(Boolean);
-  const width = Math.min(1600, Math.max(...list.map(i => i.width)));
-  const height = list.reduce((sum, i) => sum + Math.round(i.height * width / i.width), 0) + GAP * (list.length - 1);
-  canvas.width = width;
-  canvas.height = height;
-  $('editor').hidden = false;
-  render();
-}
-
-function load(input, set) {
-  input.addEventListener('change', () => {
-    const file = input.files[0];
-    $('error').textContent = '';
-    if (!file) { set(null); layout(); return; }
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => { set(img); layout(); URL.revokeObjectURL(url); };
-    img.onerror = () => {
-      set(null); input.value = ''; layout();
-      $('error').textContent = 'Could not open this file. Use a JPG or PNG photo, or a screenshot of it.';
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
-  });
-}
-load($('file'), img => front = img);
-load($('back'), img => back = img);
-
-function point(e) {
-  const r = canvas.getBoundingClientRect();
-  const clamp = (v, max) => Math.min(max, Math.max(0, v));
-  return {x: clamp((e.clientX - r.left) * canvas.width / r.width, canvas.width),
-          y: clamp((e.clientY - r.top) * canvas.height / r.height, canvas.height)};
-}
-// Whole pixels only, rounded outward, so no edge pixel is left see-through.
-function rect(a, b) {
-  const x = Math.floor(Math.min(a.x, b.x)), y = Math.floor(Math.min(a.y, b.y));
-  return {x, y, w: Math.ceil(Math.max(a.x, b.x)) - x, h: Math.ceil(Math.max(a.y, b.y)) - y};
-}
-
-function setDrawing(on) {
-  canvas.classList.toggle('drawing', on);
-  $('box').setAttribute('aria-pressed', on);
-  $('box').textContent = on ? 'Cancel black box' : 'Add black box';
-  if (!on) start = draft = null;
-}
-$('box').addEventListener('click', () => { setDrawing(!canvas.classList.contains('drawing')); render(); });
-
-canvas.addEventListener('pointerdown', e => { if (!canvas.classList.contains('drawing')) return; start = point(e); canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointermove', e => { if (start) { draft = rect(start, point(e)); render(); } });
-canvas.addEventListener('pointerup', () => {
-  if (draft && draft.w > 4 && draft.h > 4) { boxes.push(draft); setDrawing(false); }
-  start = draft = null; render();
-});
-canvas.addEventListener('pointercancel', () => { start = draft = null; render(); });
-
-$('who').addEventListener('input', render);
-$('strength').addEventListener('input', render);
-$('size').addEventListener('input', render);
-$('zoom').addEventListener('click', () => {
-  const on = canvas.classList.toggle('zoom');
-  $('zoom').setAttribute('aria-pressed', on);
-  $('zoom').textContent = on ? 'Zoom out' : 'Zoom in to check';
-});
-for (const button of $('purposes').children) {
-  button.addEventListener('click', () => {
-    purpose = purpose === button.textContent ? '' : button.textContent;
-    for (const b of $('purposes').children) b.setAttribute('aria-pressed', b.textContent === purpose);
-    render();
-  });
-}
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
-$('undo').addEventListener('click', () => { boxes.pop(); render(); });
-
-function ready() {
-  if (stampText()) { $('error').textContent = ''; return true; }
-  $('error').textContent = 'Write who this copy is for first.';
-  $('who').focus();
-  return false;
-}
-const toFile = () => new Promise(res => canvas.toBlob(b => res(new File([b], 'stamped-id.jpg', {type: 'image/jpeg'})), 'image/jpeg', 0.9));
-
-$('save').addEventListener('click', async () => {
-  if (!ready()) return;
-  const url = URL.createObjectURL(await toFile());
-  const a = Object.assign(document.createElement('a'), {href: url, download: 'stamped-id.jpg'});
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-});
-
-if (navigator.canShare && navigator.canShare({files: [new File([''], 'a.jpg', {type: 'image/jpeg'})]})) {
-  $('share').hidden = false;
-  $('share').addEventListener('click', async () => {
-    if (!ready()) return;
-    try { await navigator.share({files: [await toFile()]}); }
-    catch (err) { if (err.name !== 'AbortError') $('error').textContent = 'Sharing failed. Use Download.'; }
-  });
-}
-</script>
+<h2>Why use ID Stamp?</h2><ul><li>A plain copy of your ID does not say who you gave it to or why. A stamped copy does.</li><li>You can hide details the other person does not need.</li><li>It is free, needs no account and works offline after your first visit.</li></ul>
+<h2>How to use it</h2><ol><li>Choose a photo of the front of your ID, and the back if needed.</li><li>Write who it is for and pick a purpose.</li><li>Black out anything they do not need.</li><li>Zoom in to check, then download or share.</li></ol>
+<h2>Questions and answers</h2><details><summary>Is my ID photo uploaded anywhere?</summary><p>No. The image is processed in your browser and is not sent to any server by this tool.</p></details><details><summary>Can someone remove the black box?</summary><p>Not from the file you download or share. The hidden pixels are replaced with black. Your original photo is unchanged, so send the stamped copy.</p></details><details><summary>Can someone remove the stamp?</summary><p>A determined person can, with editing or AI tools. The stamp discourages casual reuse and shows who the copy was meant for.</p></details><details><summary>Will every office accept a stamped or blacked-out copy?</summary><p>No promise. Ask the recipient what they need to see, and do not hide details they are required to check.</p></details><details><summary>Does it work without internet?</summary><p>Yes, after you have opened it once online. You can also add it to your home screen.</p></details><details><summary>What files can I use?</summary><p>JPG and PNG photos and screenshots. PDF files are not supported.</p></details>
+<footer><a href="https://github.com/M-Hammad-Faisal/m-hammad-faisal.github.io/tree/master/id-stamp">Source code</a></footer>
+<script type="application/json" id="strings">{"locale": "en-GB", "dir": "ltr", "stamp": "Only for {who}", "addbox": "Add black box", "cancelbox": "Done with boxes", "zoomin": "Zoom in to check", "zoomout": "Zoom out", "err_open": "Could not open this file. Use a JPG or PNG photo, or a screenshot of it.", "err_who": "Write who this copy is for first.", "err_share": "Sharing failed. Use Download."}</script>
+<script src="app.js"></script>
 </body>
 </html>

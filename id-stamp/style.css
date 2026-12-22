@@ -1,0 +1,24 @@
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 4px}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,button{font:inherit;box-sizing:border-box}
+input[type=text],input[type=file],input[type=range]{width:100%}
+input[type=text]{padding:10px}
+button{padding:10px 14px;margin:8px 8px 0 0}
+#view{overflow:auto;border:1px solid #888;margin-top:12px}
+#view:has(.zoom){max-height:75vh}
+canvas{display:block;width:100%;height:auto}
+canvas.zoom{width:250%}
+button[aria-pressed=true]{background:#b00020;color:#fff}
+.note{font-size:.9rem;opacity:.8}
+#error{color:#c00}
+canvas.drawing{touch-action:none;cursor:crosshair;outline:3px solid #b00020}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+nav a{padding:6px 10px;border:1px solid #888;margin-inline-start:6px;text-decoration:none;display:inline-block}
+nav a[aria-current=page]{background:#b00020;color:#fff}
+h2{font-size:1.15rem;margin-top:28px}
+details{border-bottom:1px solid #888;padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+[lang=ur]{line-height:2}
+footer{margin-top:24px}
