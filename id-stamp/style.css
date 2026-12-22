@@ -66,7 +66,9 @@ input[type=color]{width:48px;height:32px;border:0;padding:0;background:none}
 .sample{max-width:340px;margin:0 auto}
 #editor{position:fixed;inset:0;z-index:5;margin:0;border:0;grid-template:"bar" auto "stage" minmax(0,1fr) "pages" auto "panel" auto "tools" auto/100%;height:100dvh}
 .editing{overflow:hidden}
-.pages{font-size:.8rem}
+.pages{font-size:.8rem;flex-wrap:wrap}
+#thumbs{flex-basis:100%;order:1}
+#zin,#zout{display:none}
 .tools{flex-direction:row;justify-content:space-around}
 .tool{flex:1}
 .panel{max-height:32dvh;border-inline-start:0;border-top:1.5px solid var(--ink)}
@@ -78,3 +80,6 @@ canvas[data-tool=hand]{cursor:grab}
 canvas[data-tool=redact],canvas[data-tool=rect],canvas[data-tool=highlight]{cursor:crosshair}
 canvas[data-tool=text]{cursor:text}
 button:disabled{opacity:.4;cursor:default}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.bar .ico{margin-inline-end:5px}
+[dir=rtl] .ico.flip{transform:scaleX(-1)}

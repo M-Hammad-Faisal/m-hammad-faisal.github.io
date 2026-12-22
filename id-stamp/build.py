@@ -130,6 +130,12 @@ for t, q in ((EN, ('Can I make one PDF from several images?', 'Yes. Add the imag
              (UR, ('کیا کئی تصاویر سے ایک PDF بن سکتی ہے؟', 'جی ہاں۔ تصاویر شامل کریں، ہر صفحہ ایڈٹ کریں اور PDF ڈاؤن لوڈ کریں۔ تعداد آپ کے فون کی میموری پر منحصر ہے۔'))):
     t['faq'].insert(2, q)
 
+EN.update(prev='Previous page', next='Next page')
+UR.update(prev='پچھلا صفحہ', next='اگلا صفحہ')
+
+def ico(path, flip=True):
+    return f'<svg class="ico{" flip" if flip else ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
+
 ICONS = dict(
   select='<path d="M5 3l14 8-6 2-3 6z"/>', hand='<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/>',
   redact_t='<rect x="3" y="8" width="18" height="8" fill="currentColor"/>', rect='<rect x="4" y="5" width="16" height="14" rx="1"/>',
@@ -147,8 +153,11 @@ def page(t):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]}]},
         ensure_ascii=False).replace('<', '\\u003c')
     keys = ('locale', 'dir', 'stamp', 'err_open', 'err_who', 'err_share', 'newtext', 'confirm_close', 'drop_id', 'drop_img',
-            'stamp_h', 'wm_h', 'who', 'wm_who', 'tip_select', 'tip_hand', 'tip_redact', 'tip_rect', 'tip_highlight', 'tip_text')
-    strings = json.dumps({k: t[k] for k in keys}, ensure_ascii=False).replace('<', '\\u003c')
+            'stamp_h', 'wm_h', 'who', 'wm_who', 'who_ph', 'purposes', 'tip_select', 'tip_hand', 'tip_redact', 'tip_rect', 'tip_highlight', 'tip_text',
+            'back_btn', 'undo', 'redo', 'fit', 'zin', 'zout', 'share', 'save', 'pdf', 'select', 'hand', 'redact_t', 'rect', 'highlight', 'text',
+            'wording', 'guided', 'own', 'owntext', 'category', 'adddate', 'date', 'style', 'repeat', 'single', 'off', 'color', 'strength', 'size',
+            'angle', 'addback', 'delete', 'applyall', 'fill', 'opacity', 'border', 'thickness', 'words', 'note', 'addpages', 'removepage', 'pages', 'prev', 'next')
+    strings = json.dumps({x['lang']: {k: x[k] for k in keys} for x in (EN, UR)}, ensure_ascii=False).replace('<', '\\u003c')
     li = lambda items: ''.join(f'<li>{e(i)}</li>' for i in items)
     chips = ''.join(f'<button type="button" class="chip" aria-pressed="false">{e(p)}</button>' for p in t['purposes'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t['faq'])
@@ -191,14 +200,15 @@ def page(t):
 </div>
 <div id="editor" hidden>
 <header class="bar">
-<button id="close" type="button">{e(t['back_btn'])}</button>
-<span class="group"><button id="undo" type="button">{e(t['undo'])}</button><button id="redo" type="button">{e(t['redo'])}</button></span>
+<button id="close" type="button">{ico("M6 6l12 12M18 6L6 18", False)}<span>{e(t['back_btn'])}</span></button>
+<span class="group"><button id="undo" type="button">{ico("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6")}<span>{e(t['undo'])}</span></button><button id="redo" type="button">{ico("M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6")}<span>{e(t['redo'])}</span></button></span>
 <span class="group" dir="ltr"><button id="zout" type="button" aria-label="{e(t['zout'])}">−</button><button id="fit" type="button">{e(t['fit'])}</button><button id="zin" type="button" aria-label="{e(t['zin'])}">+</button><output id="zoomval"></output></span>
+<span class="group langs"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ur" lang="ur">اردو</button></span>
 <span class="group end"><button id="share" type="button" hidden>{e(t['share'])}</button><button id="save" type="button">{e(t['save'])}</button><button id="pdf" type="button" class="primary">{e(t['pdf'])}</button></span>
 </header>
 <div class="tools">{tools}</div>
 <div id="stage" dir="ltr"><canvas id="canvas"></canvas></div>
-<div class="pages"><div id="thumbs" aria-label="{e(t['pages'])}"></div><label class="filebtn">{e(t['addpages'])}<input id="more" type="file" accept="image/*" multiple></label><button id="removepage" type="button">{e(t['removepage'])}</button></div>
+<div class="pages"><button id="prev" type="button" aria-label="{e(t['prev'])}">{ico("M15 5l-7 7 7 7")}</button><button id="next" type="button" aria-label="{e(t['next'])}">{ico("M9 5l7 7-7 7")}</button><div id="thumbs" aria-label="{e(t['pages'])}"></div><label class="filebtn">{e(t['addpages'])}<input id="more" type="file" accept="image/*" multiple></label><button id="removepage" type="button">{e(t['removepage'])}</button></div>
 <aside class="panel">
 <p id="tip"></p>
 <p id="msg" role="alert"></p>

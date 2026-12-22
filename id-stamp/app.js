@@ -1,5 +1,7 @@
 const $ = id => document.getElementById(id);
-const T = JSON.parse($('strings').textContent);
+const ALL = JSON.parse($('strings').textContent);
+const pageLang = document.documentElement.lang;
+let lang = pageLang, T = ALL[lang];
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 const HANDLES = [[0, 0], [1, 0], [0, 1], [1, 1]];
 
@@ -435,6 +437,7 @@ function show(p) {
   buttons();
   for (const q of pages) q.button.setAttribute('aria-current', q === p);
   p.button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  arrows();
   select(null);
   fit();
 }
@@ -492,7 +495,7 @@ async function addFiles(files) {
     if (first) { start(); show(p); thumb(p); }
     else thumb(p);
   }
-  if (page) select(selected);
+  if (page) { select(selected); arrows(); }
   $('error').textContent = $('msg').textContent = failed ? T.err_open : '';
 }
 function closeAll() {
@@ -502,6 +505,8 @@ function closeAll() {
   $('thumbs').textContent = '';
   document.body.classList.remove('editing');
   $('editor').hidden = true;
+  // The page text around the tool is in the page's own language.
+  if (lang !== pageLang) location.href = document.querySelector(`nav a[hreflang="${lang}"]`).href;
 }
 const edited = () => { keep(); return pages.some(p => p.history.length); };
 $('file').addEventListener('change', async () => { await addFiles($('file').files); $('file').value = ''; });
@@ -626,4 +631,65 @@ if (navigator.canShare && navigator.canShare({files: [new File([''], 'a.jpg', {t
   $('share').addEventListener('click', () => busy($('share'), async () =>
     navigator.share({files: [pages.length > 1 ? await pdfFile() : await imageFile()]})));
 }
+/* ---------- page arrows and language ---------- */
+function arrows() {
+  const i = pages.indexOf(page);
+  $('prev').disabled = i <= 0;
+  $('next').disabled = i < 0 || i >= pages.length - 1;
+}
+$('prev').addEventListener('click', () => show(pages[pages.indexOf(page) - 1]));
+$('next').addEventListener('click', () => show(pages[pages.indexOf(page) + 1]));
+
+// Sets an element's own text, leaving any input or icon inside it alone.
+function label(el, value) {
+  const node = [...el.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
+  if (node) node.nodeValue = value;
+}
+function markLang() {
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.hreflang === lang);
+  for (const a of document.querySelectorAll('nav a[aria-current]')) a.setAttribute('aria-current', 'page');
+}
+// Switches language in place, so open images and edits stay.
+function setLang(code) {
+  const chosen = T.purposes.indexOf(purpose);
+  lang = code;
+  T = ALL[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = T.dir;
+  for (const [id, key] of [['close', 'back_btn'], ['undo', 'undo'], ['redo', 'redo']]) $(id).querySelector('span').textContent = T[key];
+  for (const id of ['fit', 'share', 'save', 'pdf', 'removepage', 'applyall']) label($(id), T[id]);
+  label($('del'), T.delete);
+  for (const id of ['zin', 'zout', 'prev', 'next']) $(id).setAttribute('aria-label', T[id]);
+  for (const b of document.querySelectorAll('.tool')) {
+    const key = b.dataset.tool === 'redact' ? 'redact_t' : b.dataset.tool;
+    b.querySelector('span').textContent = T[key];
+    b.title = T[key];
+  }
+  for (const [id, key] of [['wording', 'wording'], ['owntext', 'owntext'], ['category', 'category'], ['adddate', 'adddate'], ['date', 'date'],
+    ['style', 'style'], ['stampc', 'color'], ['strength', 'strength'], ['size', 'size'], ['angle', 'angle'], ['back', 'addback'], ['more', 'addpages'],
+    ['dofill', 'fill'], ['fillc', 'fill'], ['fillo', 'opacity'], ['doborder', 'border'], ['strokec', 'border'], ['strokew', 'thickness'],
+    ['hic', 'color'], ['words', 'words'], ['textc', 'color'], ['texts', 'size']]) label($(id).parentElement, T[key]);
+  for (const option of $('wording').options) option.textContent = T[option.value];
+  for (const option of $('style').options) option.textContent = T[option.value];
+  $('stamp-title').textContent = mode === 'id' ? T.stamp_h : T.wm_h;
+  $('who-label').textContent = mode === 'id' ? T.who : T.wm_who;
+  $('who').placeholder = T.who_ph;
+  [...$('purposes').children].forEach((b, i) => b.textContent = T.purposes[i]);
+  if (chosen >= 0) purpose = T.purposes[chosen];
+  $('tip').textContent = T['tip_' + tool];
+  document.querySelector('.panel .small').textContent = T.note;
+  $('thumbs').setAttribute('aria-label', T.pages);
+  $('msg').textContent = '';
+  markLang();
+  if (page) { pages.forEach(thumb); fit(); }
+}
+for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));
+for (const a of document.querySelectorAll('nav a')) a.addEventListener('click', e => {
+  if (!pages.length) return;
+  e.preventDefault();
+  setLang(a.hreflang);
+});
+markLang();
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src));
