@@ -117,6 +117,19 @@ for t in (EN, UR):
     t['faq'].insert(1, (('Is it only for ID cards?', 'No. Choose “Edit any image” to black out, frame, highlight or write on any picture.') if t['lang'] == 'en'
         else ('کیا یہ صرف شناختی کارڈ کے لیے ہے؟', 'نہیں۔ کسی بھی تصویر کے لیے “کوئی بھی تصویر ایڈٹ کریں” چنیں۔')))
 
+
+EN.update(wording='Stamp wording', guided='Build it for me', own='Write my own', owntext='Your complete stamp text',
+  category='Or type your own category', adddate='Add a date', date='Date', pages='Pages', addpages='Add images', removepage='Remove this page',
+  applyall='Copy to all pages', pdf='Download PDF', save='Download image', drop_id='Choose your ID images', drop_img='Choose one or more images',
+  intro='Stamp ID copies, black out details, highlight anything and save several images as one PDF. Your files never leave your device.')
+UR.update(wording='مہر کی تحریر', guided='خود بخود بنائیں', own='اپنی تحریر لکھیں', owntext='مہر کی پوری تحریر',
+  category='یا اپنا مقصد لکھیں', adddate='تاریخ شامل کریں', date='تاریخ', pages='صفحات', addpages='تصاویر شامل کریں', removepage='یہ صفحہ ہٹائیں',
+  applyall='تمام صفحات پر لگائیں', pdf='PDF ڈاؤن لوڈ کریں', save='تصویر ڈاؤن لوڈ کریں', drop_id='شناختی کارڈ کی تصاویر چنیں', drop_img='ایک یا زیادہ تصاویر چنیں',
+  intro='شناختی کارڈ کی کاپی پر مہر لگائیں، تفصیل چھپائیں، ہائی لائٹ کریں اور کئی تصاویر کو ایک PDF میں محفوظ کریں۔ آپ کی فائلیں آپ کے فون سے باہر نہیں جاتیں۔')
+for t, q in ((EN, ('Can I make one PDF from several images?', 'Yes. Add the images, edit each page and choose Download PDF. How many you can add depends on your device’s memory.')),
+             (UR, ('کیا کئی تصاویر سے ایک PDF بن سکتی ہے؟', 'جی ہاں۔ تصاویر شامل کریں، ہر صفحہ ایڈٹ کریں اور PDF ڈاؤن لوڈ کریں۔ تعداد آپ کے فون کی میموری پر منحصر ہے۔'))):
+    t['faq'].insert(2, q)
+
 ICONS = dict(
   select='<path d="M5 3l14 8-6 2-3 6z"/>', hand='<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/>',
   redact_t='<rect x="3" y="8" width="18" height="8" fill="currentColor"/>', rect='<rect x="4" y="5" width="16" height="14" rx="1"/>',
@@ -175,13 +188,52 @@ def page(t):
 <body>
 <div id="landing">
 <header class="top"><strong class="logo">ID Stamp</strong><nav>{switch}</nav></header>
+</div>
+<div id="editor" hidden>
+<header class="bar">
+<button id="close" type="button">{e(t['back_btn'])}</button>
+<span class="group"><button id="undo" type="button">{e(t['undo'])}</button><button id="redo" type="button">{e(t['redo'])}</button></span>
+<span class="group" dir="ltr"><button id="zout" type="button" aria-label="{e(t['zout'])}">−</button><button id="fit" type="button">{e(t['fit'])}</button><button id="zin" type="button" aria-label="{e(t['zin'])}">+</button><output id="zoomval"></output></span>
+<span class="group end"><button id="share" type="button" hidden>{e(t['share'])}</button><button id="save" type="button">{e(t['save'])}</button><button id="pdf" type="button" class="primary">{e(t['pdf'])}</button></span>
+</header>
+<div class="tools">{tools}</div>
+<div id="stage" dir="ltr"><canvas id="canvas"></canvas></div>
+<div class="pages"><div id="thumbs" aria-label="{e(t['pages'])}"></div><label class="filebtn">{e(t['addpages'])}<input id="more" type="file" accept="image/*" multiple></label><button id="removepage" type="button">{e(t['removepage'])}</button></div>
+<aside class="panel">
+<p id="tip"></p>
+<p id="msg" role="alert"></p>
+<div id="p-shape" hidden>
+<div id="p-rect">{chk('dofill', t['fill'], False)}{col('fillc', t['fill'], '#ffe14d')}{rng('fillo', t['opacity'], 10, 100, 40)}{chk('doborder', t['border'], True)}{col('strokec', t['border'], '#c0193c')}{rng('strokew', t['thickness'], 1, 30, 6)}</div>
+<div id="p-highlight">{col('hic', t['color'], '#ffe14d')}</div>
+<div id="p-text"><label>{e(t['words'])}<input id="words" type="text" dir="auto" maxlength="120"></label>{col('textc', t['color'], '#17162b')}{rng('texts', t['size'], 15, 150, 45)}</div>
+<button id="del" type="button">{e(t['delete'])}</button>
+<button id="applyall" type="button">{e(t['applyall'])}</button>
+</div>
+<div id="p-stamp">
+<h2 id="stamp-title">{e(t['stamp_h'])}</h2>
+<label>{e(t['wording'])}<select id="wording"><option value="guided">{e(t['guided'])}</option><option value="own">{e(t['own'])}</option></select></label>
+<label id="ownwrap">{e(t['owntext'])}<textarea id="owntext" dir="auto" rows="2" maxlength="160"></textarea></label>
+<div id="guidedwrap">
+<label><span id="who-label">{e(t['who'])}</span><input id="who" type="text" dir="auto" maxlength="80" placeholder="{e(t['who_ph'])}"></label>
+<div id="purposes">{chips}</div>
+<label>{e(t['category'])}<input id="category" type="text" dir="auto" maxlength="40"></label>
+</div>
+{chk('adddate', t['adddate'], True)}<label id="datewrap">{e(t['date'])}<input id="date" type="date"></label>
+<label>{e(t['style'])}<select id="style"><option value="repeat">{e(t['repeat'])}</option><option value="single">{e(t['single'])}</option><option value="off">{e(t['off'])}</option></select></label>
+{col('stampc', t['color'], '#c0193c')}{rng('strength', t['strength'], 15, 100, 45)}{rng('size', t['size'], 15, 90, 32)}{rng('angle', t['angle'], -90, 90, -25)}
+<label id="backwrap" class="filebtn">{e(t['addback'])}<input id="back" type="file" accept="image/*"></label>
+</div>
+<p class="small">{e(t['note'])}</p>
+</aside>
+</div>
+<div id="content">
 <main>
 <section class="hero">
 <div>
 <h1>{e(t['h1'])}</h1>
 <p class="lead">{e(t['intro'])}</p>
 <div class="tabs" role="group"><button type="button" data-mode="id" aria-pressed="true">{e(t['tab_id'])}</button><button type="button" data-mode="img" aria-pressed="false">{e(t['tab_img'])}</button></div>
-<label id="drop"><input id="file" type="file" accept="image/*"><b id="drop-title">{e(t['drop_id'])}</b><span>{e(t['drop_sub'])}</span></label>
+<label id="drop"><input id="file" type="file" accept="image/*" multiple><b id="drop-title">{e(t['drop_id'])}</b><span>{e(t['drop_sub'])}</span></label>
 <p id="error" role="alert"></p>
 </div>
 <svg class="sample" viewBox="0 0 360 250" role="img" aria-label="{e(t['sample'])}">
@@ -201,35 +253,6 @@ def page(t):
 <footer><a href="{SOURCE}">{e(t['source'])}</a></footer>
 </div>
 
-<div id="editor" hidden>
-<header class="bar">
-<button id="close" type="button">{e(t['back_btn'])}</button>
-<span class="group"><button id="undo" type="button">{e(t['undo'])}</button><button id="redo" type="button">{e(t['redo'])}</button></span>
-<span class="group" dir="ltr"><button id="zout" type="button" aria-label="{e(t['zout'])}">−</button><button id="fit" type="button">{e(t['fit'])}</button><button id="zin" type="button" aria-label="{e(t['zin'])}">+</button><output id="zoomval"></output></span>
-<span class="group end"><button id="share" type="button" hidden>{e(t['share'])}</button><button id="save" type="button" class="primary">{e(t['save'])}</button></span>
-</header>
-<div class="tools">{tools}</div>
-<div id="stage" dir="ltr"><canvas id="canvas"></canvas></div>
-<aside class="panel">
-<p id="tip"></p>
-<p id="msg" role="alert"></p>
-<div id="p-shape" hidden>
-<div id="p-rect">{chk('dofill', t['fill'], False)}{col('fillc', t['fill'], '#ffe14d')}{rng('fillo', t['opacity'], 10, 100, 40)}{chk('doborder', t['border'], True)}{col('strokec', t['border'], '#c0193c')}{rng('strokew', t['thickness'], 1, 30, 6)}</div>
-<div id="p-highlight">{col('hic', t['color'], '#ffe14d')}</div>
-<div id="p-text"><label>{e(t['words'])}<input id="words" type="text" dir="auto" maxlength="120"></label>{col('textc', t['color'], '#17162b')}{rng('texts', t['size'], 15, 150, 45)}</div>
-<button id="del" type="button">{e(t['delete'])}</button>
-</div>
-<div id="p-stamp">
-<h2 id="stamp-title">{e(t['stamp_h'])}</h2>
-<label><span id="who-label">{e(t['who'])}</span><input id="who" type="text" dir="auto" maxlength="80" placeholder="{e(t['who_ph'])}"></label>
-<div id="purposes">{chips}</div>
-<label>{e(t['style'])}<select id="style"><option value="repeat">{e(t['repeat'])}</option><option value="single">{e(t['single'])}</option><option value="off">{e(t['off'])}</option></select></label>
-{col('stampc', t['color'], '#c0193c')}{rng('strength', t['strength'], 15, 100, 45)}{rng('size', t['size'], 15, 90, 32)}{rng('angle', t['angle'], -90, 90, -25)}
-<label id="backwrap" class="filebtn">{e(t['addback'])}<input id="back" type="file" accept="image/*"></label>
-</div>
-<p class="small">{e(t['note'])}</p>
-</aside>
-</div>
 <script type="application/json" id="strings">{strings}</script>
 <script src="{up}app.js"></script>
 </body>

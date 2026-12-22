@@ -4,6 +4,7 @@ const canvas = $('canvas'), ctx = canvas.getContext('2d');
 const HANDLES = [[0, 0], [1, 0], [0, 1], [1, 1]];
 
 let mode = 'id', front = null, back = null, W = 0, H = 0;
+let pages = [], page = null;
 let items = [], stamp = null, selected = null, tool = 'select', purpose = '';
 let view = {s: 1, x: 0, y: 0}, action = null, history = [], future = [];
 const pointers = new Map();
@@ -12,11 +13,13 @@ const pointers = new Map();
 const unit = () => Math.max(W, 600) / 1000;
 
 function stampText() {
-  const who = $('who').value.trim();
-  if (!who) return '';
-  if (mode === 'img') return who;
-  const date = new Date().toLocaleDateString(T.locale, {day: 'numeric', month: 'short', year: 'numeric'});
-  return [T.stamp.replace('{who}', () => who), purpose, date].filter(Boolean).join(' · ');
+  const own = $('wording').value === 'own';
+  const main = $(own ? 'owntext' : 'who').value.trim().replace(/\s+/g, ' ');
+  if (!main) return '';
+  const day = $('adddate').checked && $('date').valueAsDate;
+  const date = day ? day.toLocaleDateString(T.locale, {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : '';
+  const first = own || mode === 'img' ? main : T.stamp.replace('{who}', () => main);
+  return [first, own ? '' : $('category').value.trim() || purpose, date].filter(Boolean).join(' · ');
 }
 const stampSize = () => Math.max(12, Math.round(W * $('size').value / 1000));
 
@@ -193,6 +196,8 @@ function newItem(type, p) {
 
 const snapshot = () => JSON.stringify({items, stamp});
 let saved = '';
+// Each page keeps its own marks, stamp position and undo history.
+function keep() { if (page) Object.assign(page, {items, stamp, history, future, saved, back}); }
 function commit() {
   const now = snapshot();
   if (now === saved) return;
@@ -201,12 +206,14 @@ function commit() {
   future = [];
   saved = now;
   buttons();
+  requestAnimationFrame(() => thumb(page));
 }
 function restore(state) {
   ({items, stamp} = JSON.parse(state));
   saved = state;
   select(null);
   buttons();
+  thumb(page);
 }
 function undo() { if (history.length) { future.push(saved); restore(history.pop()); } }
 function redo() { if (future.length) { history.push(saved); restore(future.pop()); } }
@@ -219,7 +226,8 @@ function select(it) {
   $('p-rect').hidden = type !== 'rect';
   $('p-highlight').hidden = type !== 'highlight';
   $('p-text').hidden = !(it && it.type === 'text');
-  $('del').hidden = !(it && it !== stamp);
+  $('del').hidden = $('applyall').hidden = !(it && it !== stamp);
+  if (pages.length < 2) $('applyall').hidden = true;
   $('p-stamp').hidden = !$('p-shape').hidden;
   if (it && it.type === 'rect') {
     $('dofill').checked = it.fill; $('fillc').value = it.fillColor; $('fillo').value = it.fillAlpha * 100;
@@ -333,9 +341,18 @@ for (const [id, type, apply] of [
   $(id).addEventListener('change', commit);
 }
 $('fillc').addEventListener('input', () => $('dofill').checked = true);
-for (const id of ['who', 'style', 'stampc', 'strength', 'size', 'angle']) $(id).addEventListener('input', () => { $('msg').textContent = ''; render(); });
+function wording() {
+  $('ownwrap').hidden = $('wording').value !== 'own';
+  $('guidedwrap').hidden = $('wording').value === 'own';
+  $('datewrap').hidden = !$('adddate').checked;
+}
+for (const id of ['who', 'owntext', 'category', 'date', 'adddate', 'wording', 'style', 'stampc', 'strength', 'size', 'angle'])
+  $(id).addEventListener('input', () => { $('msg').textContent = ''; wording(); render(); });
+for (const id of ['who', 'owntext', 'category', 'date', 'adddate', 'wording', 'style', 'stampc', 'strength', 'size', 'angle'])
+  $(id).addEventListener('change', () => pages.forEach(thumb));
 for (const button of $('purposes').children) button.addEventListener('click', () => {
   purpose = purpose === button.textContent ? '' : button.textContent;
+  $('category').value = '';
   for (const b of $('purposes').children) b.setAttribute('aria-pressed', b.textContent === purpose);
   render();
 });
@@ -386,85 +403,227 @@ function setMode(name) {
 }
 for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
 
-function readImage(file, done) {
-  if (!file) return;
+const loadImage = file => new Promise(done => {
   const url = URL.createObjectURL(file), img = new Image();
-  img.onload = () => { URL.revokeObjectURL(url); $('error').textContent = $('msg').textContent = ''; done(img); };
-  img.onerror = () => { URL.revokeObjectURL(url); $('error').textContent = $('msg').textContent = T.err_open; };
+  img.onload = () => done(img);
+  img.onerror = () => { URL.revokeObjectURL(url); done(null); };
   img.src = url;
-}
+});
+const dropImage = img => img && URL.revokeObjectURL(img.src);
 function size() {
   const list = [front, back].filter(Boolean);
   W = Math.min(2000, Math.max(...list.map(i => i.width)));
   H = list.reduce((sum, i) => sum + Math.round(i.height * W / i.width), 0) + 24 * (list.length - 1);
 }
-function open(img) {
-  front = img;
-  back = null;
+// Runs fn with another page loaded, then returns to the one being edited.
+function withPage(p, fn) {
+  keep();
+  const now = page;
+  use(p);
+  const out = fn();
+  use(now);
+  return out;
+}
+function use(p) {
+  page = p;
+  ({front, back, items, stamp, history, future, saved} = p);
   size();
-  items = [];
-  stamp = {x: Math.round(W / 2), y: Math.round(H / 2)};
-  history = [];
-  future = [];
-  saved = snapshot();
+}
+function show(p) {
+  keep();
+  use(p);
   buttons();
-  const id = mode === 'id';
-  $('stamp-title').textContent = id ? T.stamp_h : T.wm_h;
-  $('who-label').textContent = id ? T.who : T.wm_who;
-  $('purposes').hidden = $('backwrap').hidden = !id;
-  $('style').value = 'repeat';
-  $('who').value = '';
-  purpose = '';
-  for (const b of $('purposes').children) b.setAttribute('aria-pressed', false);
-  $('landing').hidden = true;
-  $('editor').hidden = false;
-  setTool('select');
+  for (const q of pages) q.button.setAttribute('aria-current', q === p);
+  p.button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  select(null);
   fit();
 }
-$('file').addEventListener('change', () => { readImage($('file').files[0], open); $('file').value = ''; });
-$('back').addEventListener('change', () => readImage($('back').files[0], img => { back = img; size(); fit(); }));
-$('close').addEventListener('click', () => {
-  if (history.length && !confirm(T.confirm_close)) return;
-  front = back = null;
+function thumb(p) {
+  if (!pages.includes(p)) return;
+  withPage(p, () => {
+    const full = document.createElement('canvas'), small = p.button.firstChild;
+    full.width = W;
+    full.height = H;
+    paint(full.getContext('2d'));
+    small.height = 56;
+    small.width = Math.max(20, Math.round(56 * W / H));
+    small.getContext('2d').drawImage(full, 0, 0, small.width, small.height);
+  });
+}
+function addPage(img) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.append(document.createElement('canvas'));
+  const width = Math.min(2000, img.width);
+  const p = {front: img, back: null, items: [], stamp: {x: Math.round(width / 2), y: Math.round(img.height * width / img.width / 2)},
+    history: [], future: [], button};
+  p.saved = JSON.stringify({items: p.items, stamp: p.stamp});
+  button.addEventListener('click', () => show(p));
+  $('thumbs').append(button);
+  pages.push(p);
+  button.setAttribute('aria-label', String(pages.length));
+  return p;
+}
+function start() {
+  const id = mode === 'id';
+  $('stamp-title').textContent = id ? T.stamp_h : T.wm_h;
+  $('purposes').hidden = $('backwrap').hidden = !id;
+  $('wording').value = id ? 'guided' : 'own';
+  $('wording').parentElement.hidden = !id;
+  $('style').value = 'repeat';
+  $('who').value = $('owntext').value = $('category').value = '';
+  $('adddate').checked = id;
+  const now = new Date();
+  $('date').value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  purpose = '';
+  for (const b of $('purposes').children) b.setAttribute('aria-pressed', false);
+  wording();
+  document.body.classList.add('editing');
+  $('editor').hidden = false;
+  setTool('select');
+}
+async function addFiles(files) {
+  let failed = false;
+  for (const file of [...files]) {
+    const img = await loadImage(file);
+    if (!img) { failed = true; continue; }
+    const first = !pages.length;
+    const p = addPage(img);
+    if (first) { start(); show(p); thumb(p); }
+    else thumb(p);
+  }
+  if (page) select(selected);
+  $('error').textContent = $('msg').textContent = failed ? T.err_open : '';
+}
+function closeAll() {
+  for (const p of pages) { dropImage(p.front); dropImage(p.back); }
+  pages = [];
+  page = front = back = null;
+  $('thumbs').textContent = '';
+  document.body.classList.remove('editing');
   $('editor').hidden = true;
-  $('landing').hidden = false;
+}
+const edited = () => { keep(); return pages.some(p => p.history.length); };
+$('file').addEventListener('change', async () => { await addFiles($('file').files); $('file').value = ''; });
+$('more').addEventListener('change', async () => { await addFiles($('more').files); $('more').value = ''; });
+$('back').addEventListener('change', async () => {
+  const file = $('back').files[0];
+  $('back').value = '';
+  if (!file) return;
+  const img = await loadImage(file);
+  if (!img) { $('msg').textContent = T.err_open; return; }
+  dropImage(back);
+  back = img;
+  keep();
+  size();
+  fit();
+  thumb(page);
+});
+$('removepage').addEventListener('click', () => {
+  if (history.length && !confirm(T.confirm_close)) return;
+  const i = pages.indexOf(page);
+  dropImage(front);
+  dropImage(back);
+  page.button.remove();
+  pages.splice(i, 1);
+  page = null;
+  if (pages.length) show(pages[Math.min(i, pages.length - 1)]);
+  else closeAll();
+});
+$('applyall').addEventListener('click', () => {
+  const mark = selected;
+  if (!mark || mark === stamp) return;
+  for (const p of pages.filter(q => q !== page)) {
+    withPage(p, () => {
+      items.push({...mark});
+      history.push(saved);
+      future = [];
+      saved = snapshot();
+      keep();
+    });
+    thumb(p);
+  }
+});
+$('close').addEventListener('click', () => {
+  if (edited() && !confirm(T.confirm_close)) return;
+  closeAll();
 });
 const drop = $('drop');
 for (const type of ['dragover', 'drop']) document.addEventListener(type, e => e.preventDefault());
 drop.addEventListener('dragover', () => drop.classList.add('over'));
 drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-drop.addEventListener('drop', e => { drop.classList.remove('over'); readImage(e.dataTransfer.files[0], open); });
-document.addEventListener('paste', e => { if (!$('landing').hidden && e.clipboardData.files[0]) readImage(e.clipboardData.files[0], open); });
+drop.addEventListener('drop', e => { drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
+document.addEventListener('paste', e => { if (e.clipboardData.files[0]) addFiles(e.clipboardData.files); });
 new ResizeObserver(() => { if (front) fit(); }).observe($('stage'));
-addEventListener('beforeunload', e => { if (front && history.length) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (front && edited()) e.preventDefault(); });
 
 /* ---------- export ---------- */
 function ready() {
   if (mode !== 'id' || $('style').value === 'off' || stampText()) return true;
   setTool('select');
   $('msg').textContent = T.err_who;
-  $('who').focus();
+  $($('wording').value === 'own' ? 'owntext' : 'who').focus();
   return false;
 }
-function toFile() {
+function jpeg() {
   const out = document.createElement('canvas');
   out.width = W;
   out.height = H;
   paint(out.getContext('2d'));
-  return new Promise(res => out.toBlob(b => res(new File([b], 'stamped-image.jpg', {type: 'image/jpeg'})), 'image/jpeg', 0.92));
+  return new Promise(res => out.toBlob(res, 'image/jpeg', 0.9));
 }
-$('save').addEventListener('click', async () => {
-  if (!ready()) return;
-  const url = URL.createObjectURL(await toFile());
-  Object.assign(document.createElement('a'), {href: url, download: 'stamped-image.jpg'}).click();
+const imageFile = async () => new File([await jpeg()], 'stamped-image.jpg', {type: 'image/jpeg'});
+
+// A small PDF writer: one A4 page per image, the JPEG embedded as it is.
+async function pdfFile() {
+  const parts = [], offsets = [];
+  let length = 0;
+  const add = x => { parts.push(x); length += typeof x === 'string' ? x.length : x.size; };
+  const object = (n, body, stream) => {
+    offsets[n] = length;
+    add(`${n} 0 obj\n${body}\n`);
+    if (stream) { add('stream\n'); add(stream); add('\nendstream\n'); }
+    add('endobj\n');
+  };
+  keep();
+  const list = [...pages];
+  add('%PDF-1.4\n');
+  object(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  object(2, `<< /Type /Pages /Count ${list.length} /Kids [${list.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`);
+  for (const [i, p] of list.entries()) {
+    let w, h;
+    const blob = await withPage(p, () => { w = W; h = H; return jpeg(); });
+    const [pw, ph] = w > h ? [842, 595] : [595, 842];
+    const scale = Math.min((pw - 40) / w, (ph - 40) / h), dw = w * scale, dh = h * scale;
+    const draw = `q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${((pw - dw) / 2).toFixed(2)} ${((ph - dh) / 2).toFixed(2)} cm /Im0 Do Q`;
+    const n = 3 + i * 3;
+    object(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${n + 2} 0 R >> >> /Contents ${n + 1} 0 R >>`);
+    object(n + 1, `<< /Length ${draw.length} >>`, draw);
+    object(n + 2, `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${blob.size} >>`, blob);
+  }
+  const xref = length, count = offsets.length;
+  add(`xref\n0 ${count}\n0000000000 65535 f \n` + offsets.slice(1).map(o => `${String(o).padStart(10, '0')} 00000 n \n`).join(''));
+  add(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new File(parts, 'stamped-documents.pdf', {type: 'application/pdf'});
+}
+
+function download(file) {
+  const url = URL.createObjectURL(file);
+  Object.assign(document.createElement('a'), {href: url, download: file.name}).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-});
+}
+async function busy(button, job) {
+  if (!ready()) return;
+  button.disabled = true;
+  try { await job(); }
+  catch (err) { if (err.name !== 'AbortError') $('msg').textContent = T.err_share; }
+  button.disabled = false;
+}
+$('save').addEventListener('click', () => busy($('save'), async () => download(await imageFile())));
+$('pdf').addEventListener('click', () => busy($('pdf'), async () => download(await pdfFile())));
 if (navigator.canShare && navigator.canShare({files: [new File([''], 'a.jpg', {type: 'image/jpeg'})]})) {
   $('share').hidden = false;
-  $('share').addEventListener('click', async () => {
-    if (!ready()) return;
-    try { await navigator.share({files: [await toFile()]}); }
-    catch (err) { if (err.name !== 'AbortError') $('msg').textContent = T.err_share; }
-  });
+  $('share').addEventListener('click', () => busy($('share'), async () =>
+    navigator.share({files: [pages.length > 1 ? await pdfFile() : await imageFile()]})));
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src));
