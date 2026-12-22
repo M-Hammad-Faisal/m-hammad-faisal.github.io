@@ -18,44 +18,69 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#b00020">
+<meta name="theme-color" content="#35267e">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ID Stamp", "url": "https://m-hammad-faisal.github.io/id-stamp/", "description": "Free tool to watermark a CNIC, passport or ID card copy and black out details before you share it. Runs on your phone. Your photo is never uploaded.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PKR"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is my ID photo uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image is processed in your browser and is not sent to any server by this tool."}}, {"@type": "Question", "name": "Can someone remove the black box?", "acceptedAnswer": {"@type": "Answer", "text": "Not from the file you download or share. The hidden pixels are replaced with black. Your original photo is unchanged, so send the stamped copy."}}, {"@type": "Question", "name": "Can someone remove the stamp?", "acceptedAnswer": {"@type": "Answer", "text": "A determined person can, with editing or AI tools. The stamp discourages casual reuse and shows who the copy was meant for."}}, {"@type": "Question", "name": "Will every office accept a stamped or blacked-out copy?", "acceptedAnswer": {"@type": "Answer", "text": "No promise. Ask the recipient what they need to see, and do not hide details they are required to check."}}, {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, after you have opened it once online. You can also add it to your home screen."}}, {"@type": "Question", "name": "What files can I use?", "acceptedAnswer": {"@type": "Answer", "text": "JPG and PNG photos and screenshots. PDF files are not supported."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ID Stamp", "url": "https://m-hammad-faisal.github.io/id-stamp/", "description": "Free tool to watermark a CNIC, passport or ID card copy and black out details before you share it. Runs on your phone. Your photo is never uploaded.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PKR"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is my ID photo uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image is processed in your browser and is not sent to any server by this tool."}}, {"@type": "Question", "name": "Is it only for ID cards?", "acceptedAnswer": {"@type": "Answer", "text": "No. Choose “Edit any image” to black out, frame, highlight or write on any picture."}}, {"@type": "Question", "name": "Can someone remove the black box?", "acceptedAnswer": {"@type": "Answer", "text": "Not from the file you download or share. The hidden pixels are replaced with black. Your original photo is unchanged, so send the stamped copy."}}, {"@type": "Question", "name": "Can someone remove the stamp?", "acceptedAnswer": {"@type": "Answer", "text": "A determined person can, with editing or AI tools. The stamp discourages casual reuse and shows who the copy was meant for."}}, {"@type": "Question", "name": "Will every office accept a stamped or blacked-out copy?", "acceptedAnswer": {"@type": "Answer", "text": "No promise. Ask the recipient what they need to see, and do not hide details they are required to check."}}, {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, after you have opened it once online. You can also add it to your home screen."}}, {"@type": "Question", "name": "What files can I use?", "acceptedAnswer": {"@type": "Answer", "text": "JPG, PNG, WebP, GIF and BMP images. PDF files are not supported."}}]}]}</script>
 </head>
 <body>
-<nav><strong>ID Stamp</strong><span><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="ur/" lang="ur" hreflang="ur">اردو</a></span></nav>
-<h1>Watermark your ID copy before you share it</h1>
-<p class="note">Your photo stays on this device. Nothing is uploaded.</p>
-<label for="file">1. Front of your ID</label>
-<input id="file" type="file" accept="image/*">
-<label for="back">Back (optional)</label>
-<input id="back" type="file" accept="image/*">
+<div id="landing">
+<header class="top"><strong class="logo">ID Stamp</strong><nav><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="ur/" lang="ur" hreflang="ur">اردو</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<h1>Stamp, hide and mark up your images, privately</h1>
+<p class="lead">Put a “who it is for” stamp on an ID copy, black out numbers, or highlight anything on any picture. Your image never leaves your device.</p>
+<div class="tabs" role="group"><button type="button" data-mode="id" aria-pressed="true">Protect an ID</button><button type="button" data-mode="img" aria-pressed="false">Edit any image</button></div>
+<label id="drop"><input id="file" type="file" accept="image/*"><b id="drop-title">Choose the front of your ID</b><span>or drag it here, or paste it</span></label>
 <p id="error" role="alert"></p>
-<label for="who">2. Who is this copy for?</label>
-<input id="who" type="text" dir="auto" maxlength="80" placeholder="XYZ Rentals">
-<div id="purposes"><button type="button" aria-pressed="false">Rent</button><button type="button" aria-pressed="false">SIM</button><button type="button" aria-pressed="false">Job</button><button type="button" aria-pressed="false">Bank</button></div>
-<details><summary>Adjust the stamp</summary>
-<label for="strength">Stamp strength</label>
-<input id="strength" type="range" min="20" max="80" value="45">
-<label for="size">Stamp size</label>
-<input id="size" type="range" min="20" max="50" value="32">
-</details>
-<div id="editor" hidden>
-<p><strong>3. To hide details, tap the button and drag on the image. Drag a box to move it, or its white corner to resize.</strong></p>
-<button id="box" type="button" aria-pressed="false">Add black box</button>
-<button id="zoom" type="button" aria-pressed="false">Zoom in to check</button>
-<div id="view" dir="ltr"><canvas id="canvas"></canvas></div>
-<button id="undo" type="button">Remove last box</button>
-<button id="save" type="button">Download</button>
-<button id="share" type="button" hidden>Share</button>
-<button id="restart" type="button">Start over</button>
 </div>
-<p class="note">A stamp makes misuse harder. It cannot make it impossible. Check the image before you send it.</p>
-<h2>Why use ID Stamp?</h2><ul><li>A plain copy of your ID does not say who you gave it to or why. A stamped copy does.</li><li>You can hide details the other person does not need.</li><li>It is free, needs no account and works offline after your first visit.</li></ul>
-<h2>How to use it</h2><ol><li>Choose a photo of the front of your ID, and the back if needed.</li><li>Write who it is for and pick a purpose.</li><li>Black out anything they do not need.</li><li>Zoom in to check, then download or share.</li></ol>
-<h2>Questions and answers</h2><details><summary>Is my ID photo uploaded anywhere?</summary><p>No. The image is processed in your browser and is not sent to any server by this tool.</p></details><details><summary>Can someone remove the black box?</summary><p>Not from the file you download or share. The hidden pixels are replaced with black. Your original photo is unchanged, so send the stamped copy.</p></details><details><summary>Can someone remove the stamp?</summary><p>A determined person can, with editing or AI tools. The stamp discourages casual reuse and shows who the copy was meant for.</p></details><details><summary>Will every office accept a stamped or blacked-out copy?</summary><p>No promise. Ask the recipient what they need to see, and do not hide details they are required to check.</p></details><details><summary>Does it work without internet?</summary><p>Yes, after you have opened it once online. You can also add it to your home screen.</p></details><details><summary>What files can I use?</summary><p>JPG and PNG photos and screenshots. PDF files are not supported.</p></details>
+<svg class="sample" viewBox="0 0 360 250" role="img" aria-label="SAMPLE CARD">
+<g transform="rotate(-4 180 125)"><rect x="25" y="35" width="310" height="190" rx="14" fill="#fff" stroke="#17162b" stroke-width="2"/>
+<rect x="45" y="80" width="80" height="100" rx="6" fill="#dde1ec"/><circle cx="85" cy="112" r="18" fill="#9aa0bb"/><path d="M55 178c4-48 56-48 60 0z" fill="#9aa0bb"/>
+<text x="180" y="65" text-anchor="middle" font-weight="700" fill="#17162b">SAMPLE CARD</text>
+<path d="M145 95h160M145 118h120" stroke="#c3c8da" stroke-width="10"/><rect x="145" y="138" width="160" height="18" fill="#17162b"/>
+<rect x="141" y="166" width="130" height="20" fill="#ffe14d" opacity=".8"/><path d="M145 176h120" stroke="#8289a6" stroke-width="8"/></g>
+<g transform="rotate(-14 180 135)"><rect x="55" y="112" width="250" height="46" rx="8" fill="none" stroke="#c0193c" stroke-width="4"/>
+<text x="180" y="142" text-anchor="middle" font-size="20" font-weight="800" fill="#c0193c">Only for XYZ Rentals</text></g>
+</svg>
+</section>
+<section class="band"><h2>How to use it</h2><ol class="steps"><li>Pick “Protect an ID” or “Edit any image”, then choose a picture.</li><li>Use the tools to hide, frame, highlight or write.</li><li>Move the stamp so it does not cover what must stay readable.</li><li>Download or share the finished picture.</li></ol></section>
+<section><h2>Why use ID Stamp?</h2><ul class="why"><li>A stamped ID copy says who you gave it to and why.</li><li>Black boxes hide what the other person does not need.</li><li>It is free, needs no account and works offline after your first visit.</li></ul></section>
+<section><h2>Questions and answers</h2><details><summary>Is my ID photo uploaded anywhere?</summary><p>No. The image is processed in your browser and is not sent to any server by this tool.</p></details><details><summary>Is it only for ID cards?</summary><p>No. Choose “Edit any image” to black out, frame, highlight or write on any picture.</p></details><details><summary>Can someone remove the black box?</summary><p>Not from the file you download or share. The hidden pixels are replaced with black. Your original photo is unchanged, so send the stamped copy.</p></details><details><summary>Can someone remove the stamp?</summary><p>A determined person can, with editing or AI tools. The stamp discourages casual reuse and shows who the copy was meant for.</p></details><details><summary>Will every office accept a stamped or blacked-out copy?</summary><p>No promise. Ask the recipient what they need to see, and do not hide details they are required to check.</p></details><details><summary>Does it work without internet?</summary><p>Yes, after you have opened it once online. You can also add it to your home screen.</p></details><details><summary>What files can I use?</summary><p>JPG, PNG, WebP, GIF and BMP images. PDF files are not supported.</p></details></section>
+</main>
 <footer><a href="https://github.com/M-Hammad-Faisal/m-hammad-faisal.github.io/tree/master/id-stamp">Source code</a></footer>
-<script type="application/json" id="strings">{"locale": "en-GB", "dir": "ltr", "stamp": "Only for {who}", "addbox": "Add black box", "cancelbox": "Done with boxes", "zoomin": "Zoom in to check", "zoomout": "Zoom out", "err_open": "Could not open this file. Use a JPG or PNG photo, or a screenshot of it.", "err_who": "Write who this copy is for first.", "err_share": "Sharing failed. Use Download."}</script>
+</div>
+
+<div id="editor" hidden>
+<header class="bar">
+<button id="close" type="button">Close</button>
+<span class="group"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></span>
+<span class="group" dir="ltr"><button id="zout" type="button" aria-label="Zoom out">−</button><button id="fit" type="button">Fit</button><button id="zin" type="button" aria-label="Zoom in">+</button><output id="zoomval"></output></span>
+<span class="group end"><button id="share" type="button" hidden>Share</button><button id="save" type="button" class="primary">Download</button></span>
+</header>
+<div class="tools"><button type="button" class="tool" data-tool="select" aria-pressed="false" title="Move (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg><span>Move</span></button><button type="button" class="tool" data-tool="hand" aria-pressed="false" title="Pan (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>Pan</span></button><button type="button" class="tool" data-tool="redact" aria-pressed="false" title="Black box (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" fill="currentColor"/></svg><span>Black box</span></button><button type="button" class="tool" data-tool="rect" aria-pressed="false" title="Rectangle (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span>Rectangle</span></button><button type="button" class="tool" data-tool="highlight" aria-pressed="false" title="Highlight (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 15l8-11 4 3-8 11H7z"/></svg><span>Highlight</span></button><button type="button" class="tool" data-tool="text" aria-pressed="false" title="Text (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button></div>
+<div id="stage" dir="ltr"><canvas id="canvas"></canvas></div>
+<aside class="panel">
+<p id="tip"></p>
+<p id="msg" role="alert"></p>
+<div id="p-shape" hidden>
+<div id="p-rect"><label class="row">Fill<input id="dofill" type="checkbox"></label><label class="row">Fill<input id="fillc" type="color" value="#ffe14d"></label><label>Fill strength<input id="fillo" type="range" min="10" max="100" value="40"></label><label class="row">Border<input id="doborder" type="checkbox" checked></label><label class="row">Border<input id="strokec" type="color" value="#c0193c"></label><label>Border thickness<input id="strokew" type="range" min="1" max="30" value="6"></label></div>
+<div id="p-highlight"><label class="row">Colour<input id="hic" type="color" value="#ffe14d"></label></div>
+<div id="p-text"><label>Your text<input id="words" type="text" dir="auto" maxlength="120"></label><label class="row">Colour<input id="textc" type="color" value="#17162b"></label><label>Size<input id="texts" type="range" min="15" max="150" value="45"></label></div>
+<button id="del" type="button">Delete</button>
+</div>
+<div id="p-stamp">
+<h2 id="stamp-title">Stamp</h2>
+<label><span id="who-label">Who is this copy for?</span><input id="who" type="text" dir="auto" maxlength="80" placeholder="XYZ Rentals"></label>
+<div id="purposes"><button type="button" class="chip" aria-pressed="false">Rent</button><button type="button" class="chip" aria-pressed="false">SIM</button><button type="button" class="chip" aria-pressed="false">Job</button><button type="button" class="chip" aria-pressed="false">Bank</button></div>
+<label>Placement<select id="style"><option value="repeat">Repeated</option><option value="single">One, movable</option><option value="off">Off</option></select></label>
+<label class="row">Colour<input id="stampc" type="color" value="#c0193c"></label><label>Strength<input id="strength" type="range" min="15" max="100" value="45"></label><label>Size<input id="size" type="range" min="15" max="90" value="32"></label><label>Angle<input id="angle" type="range" min="-90" max="90" value="-25"></label>
+<label id="backwrap" class="filebtn">Add back side<input id="back" type="file" accept="image/*"></label>
+</div>
+<p class="small">A stamp makes misuse harder. It cannot make it impossible. Check the image before you send it.</p>
+</aside>
+</div>
+<script type="application/json" id="strings">{"locale": "en-GB", "dir": "ltr", "stamp": "Only for {who}", "err_open": "Could not open this file. Use a JPG or PNG photo, or a screenshot of it.", "err_who": "Write who this copy is for first.", "err_share": "Sharing failed. Use Download.", "newtext": "Your text", "confirm_close": "Close this image? Your edits will be lost.", "drop_id": "Choose the front of your ID", "drop_img": "Choose any image", "stamp_h": "Stamp", "wm_h": "Watermark", "who": "Who is this copy for?", "wm_who": "Watermark text", "tip_select": "Drag a shape or the single stamp to move it. Drag a corner to resize. With a repeated stamp, drag empty space to shift it.", "tip_hand": "Drag to move around. Scroll or pinch to zoom.", "tip_redact": "Drag over what must be hidden. This is the only tool that hides.", "tip_rect": "Drag to draw a frame or filled box. It does not safely hide details.", "tip_highlight": "Drag over what you want people to notice.", "tip_text": "Tap the image to place text."}</script>
 <script src="app.js"></script>
 </body>
 </html>

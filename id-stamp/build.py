@@ -73,6 +73,56 @@ UR = dict(
   source='سورس کوڈ',
 )
 
+
+EN.update(
+  h1='Stamp, hide and mark up your images, privately', 
+  intro='Put a “who it is for” stamp on an ID copy, black out numbers, or highlight anything on any picture. Your image never leaves your device.',
+  tab_id='Protect an ID', tab_img='Edit any image',
+  drop_id='Choose the front of your ID', drop_img='Choose any image', drop_sub='or drag it here, or paste it',
+  sample='SAMPLE CARD', sample_stamp='Only for XYZ Rentals',
+  select='Move', hand='Pan', redact_t='Black box', rect='Rectangle', highlight='Highlight', text='Text',
+  undo='Undo', redo='Redo', delete='Delete', back_btn='Close', addback='Add back side', fit='Fit', zin='Zoom in', zout='Zoom out',
+  who='Who is this copy for?', stamp_h='Stamp', wm_h='Watermark', wm_who='Watermark text',
+  style='Placement', repeat='Repeated', single='One, movable', off='Off', color='Colour', strength='Strength', size='Size', angle='Angle',
+  fill='Fill', border='Border', thickness='Border thickness', opacity='Fill strength', words='Your text',
+  tip_select='Drag a shape or the single stamp to move it. Drag a corner to resize. With a repeated stamp, drag empty space to shift it.',
+  tip_hand='Drag to move around. Scroll or pinch to zoom.', tip_redact='Drag over what must be hidden. This is the only tool that hides.',
+  tip_rect='Drag to draw a frame or filled box. It does not safely hide details.', tip_highlight='Drag over what you want people to notice.', tip_text='Tap the image to place text.',
+  newtext='Your text', confirm_close='Close this image? Your edits will be lost.',
+  note='A stamp makes misuse harder. It cannot make it impossible. Check the image before you send it.',
+  how=['Pick “Protect an ID” or “Edit any image”, then choose a picture.', 'Use the tools to hide, frame, highlight or write.', 'Move the stamp so it does not cover what must stay readable.', 'Download or share the finished picture.'],
+  why=['A stamped ID copy says who you gave it to and why.', 'Black boxes hide what the other person does not need.', 'It is free, needs no account and works offline after your first visit.'],
+)
+UR.update(
+  h1='اپنی تصویروں پر مہر لگائیں، تفصیل چھپائیں اور نشان لگائیں',
+  intro='شناختی کارڈ کی کاپی پر لکھیں کہ وہ کس کے لیے ہے، نمبر چھپائیں، یا کسی بھی تصویر پر ہائی لائٹ کریں۔ آپ کی تصویر آپ کے فون سے باہر نہیں جاتی۔',
+  tab_id='شناختی کارڈ محفوظ کریں', tab_img='کوئی بھی تصویر ایڈٹ کریں',
+  drop_id='کارڈ کے سامنے والے حصے کی تصویر چنیں', drop_img='کوئی بھی تصویر چنیں', drop_sub='یا یہاں گھسیٹ کر چھوڑیں، یا پیسٹ کریں',
+  sample='نمونہ کارڈ', sample_stamp='صرف XYZ کے لیے',
+  select='ہلائیں', hand='سرکائیں', redact_t='کالا خانہ', rect='مستطیل', highlight='ہائی لائٹ', text='تحریر',
+  undo='واپس', redo='دوبارہ', delete='مٹائیں', back_btn='بند کریں', addback='پچھلا حصہ شامل کریں', fit='پوری تصویر', zin='بڑا کریں', zout='چھوٹا کریں',
+  who='یہ کاپی کس کے لیے ہے؟', stamp_h='مہر', wm_h='واٹر مارک', wm_who='واٹر مارک کی تحریر',
+  style='مہر کی جگہ', repeat='بار بار', single='ایک، ہلنے والی', off='بند', color='رنگ', strength='گہرائی', size='سائز', angle='زاویہ',
+  fill='اندرونی رنگ', border='حاشیہ', thickness='حاشیے کی موٹائی', opacity='رنگ کی گہرائی', words='آپ کی تحریر',
+  tip_select='خانے یا اکیلی مہر کو گھسیٹ کر ہلائیں۔ کونے سے سائز بدلیں۔ بار بار والی مہر کو خالی جگہ سے گھسیٹ کر سرکائیں۔',
+  tip_hand='تصویر سرکانے کے لیے گھسیٹیں۔ زوم کے لیے اسکرول یا دو انگلیاں استعمال کریں۔', tip_redact='جو چھپانا ہو اس پر گھسیٹیں۔ صرف یہی ٹول تفصیل چھپاتا ہے۔',
+  tip_rect='حاشیہ یا بھرا ہوا خانہ بنائیں۔ اس سے تفصیل محفوظ طریقے سے نہیں چھپتی۔', tip_highlight='جس چیز پر توجہ دلانی ہو اس پر گھسیٹیں۔', tip_text='تحریر رکھنے کے لیے تصویر پر ٹیپ کریں۔',
+  newtext='آپ کی تحریر', confirm_close='یہ تصویر بند کریں؟ آپ کی تبدیلیاں ختم ہو جائیں گی۔',
+  how=['شناختی کارڈ یا کسی بھی تصویر کا انتخاب کریں۔', 'ٹولز سے تفصیل چھپائیں، خانہ بنائیں، ہائی لائٹ کریں یا لکھیں۔', 'مہر کو ایسی جگہ رکھیں کہ ضروری تحریر پڑھی جا سکے۔', 'تصویر ڈاؤن لوڈ کریں یا بھیجیں۔'],
+  why=['مہر والی کاپی بتاتی ہے کہ آپ نے وہ کس کو اور کیوں دی تھی۔', 'کالے خانے وہ تفصیل چھپاتے ہیں جس کی سامنے والے کو ضرورت نہیں۔', 'یہ مفت ہے، اکاؤنٹ کی ضرورت نہیں، اور پہلی بار کھولنے کے بعد انٹرنیٹ کے بغیر بھی چلتا ہے۔'],
+)
+UR['faq'][5] = ('کون سی فائلیں چلتی ہیں؟', 'JPG، PNG، WebP، GIF اور BMP تصاویر۔ PDF فائل نہیں چلتی۔')
+EN['faq'][5] = ('What files can I use?', 'JPG, PNG, WebP, GIF and BMP images. PDF files are not supported.')
+for t in (EN, UR):
+    t['faq'].insert(1, (('Is it only for ID cards?', 'No. Choose “Edit any image” to black out, frame, highlight or write on any picture.') if t['lang'] == 'en'
+        else ('کیا یہ صرف شناختی کارڈ کے لیے ہے؟', 'نہیں۔ کسی بھی تصویر کے لیے “کوئی بھی تصویر ایڈٹ کریں” چنیں۔')))
+
+ICONS = dict(
+  select='<path d="M5 3l14 8-6 2-3 6z"/>', hand='<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/>',
+  redact_t='<rect x="3" y="8" width="18" height="8" fill="currentColor"/>', rect='<rect x="4" y="5" width="16" height="14" rx="1"/>',
+  highlight='<path d="M4 20h16M7 15l8-11 4 3-8 11H7z"/>', text='<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+)
+
 def page(t):
     e = html.escape
     up = '../' if t['path'] else ''
@@ -83,14 +133,22 @@ def page(t):
         {'@type': 'FAQPage', 'inLanguage': t['lang'], 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]}]},
         ensure_ascii=False).replace('<', '\\u003c')
-    strings = json.dumps({k: t[k] for k in ('locale', 'dir', 'stamp', 'addbox', 'cancelbox', 'zoomin', 'zoomout', 'err_open', 'err_who', 'err_share')}, ensure_ascii=False).replace('<', '\\u003c')
+    keys = ('locale', 'dir', 'stamp', 'err_open', 'err_who', 'err_share', 'newtext', 'confirm_close', 'drop_id', 'drop_img',
+            'stamp_h', 'wm_h', 'who', 'wm_who', 'tip_select', 'tip_hand', 'tip_redact', 'tip_rect', 'tip_highlight', 'tip_text')
+    strings = json.dumps({k: t[k] for k in keys}, ensure_ascii=False).replace('<', '\\u003c')
     li = lambda items: ''.join(f'<li>{e(i)}</li>' for i in items)
-    chips = ''.join(f'<button type="button" aria-pressed="false">{e(p)}</button>' for p in t['purposes'])
+    chips = ''.join(f'<button type="button" class="chip" aria-pressed="false">{e(p)}</button>' for p in t['purposes'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t['faq'])
     switch = ''.join(
         f'<a href="{href}" lang="{code}" hreflang="{code}"' + (' aria-current="page"' if code == t['lang'] else '') + f'>{label}</a>'
         for code, label, href in (('en', 'English', up or './'), ('ur', 'اردو', 'index.html' if t['path'] else 'ur/')))
-    return f'''<!doctype html>
+    icon = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+    tools = ''.join(f'<button type="button" class="tool" data-tool="{tool}" aria-pressed="false" title="{e(t[key])} ({k})">{icon(key)}<span>{e(t[key])}</span></button>'
+        for tool, key, k in (('select', 'select', 'V'), ('hand', 'hand', 'H'), ('redact', 'redact_t', 'B'), ('rect', 'rect', 'R'), ('highlight', 'highlight', 'L'), ('text', 'text', 'T')))
+    rng = lambda i, label, lo, hi, val: f'<label>{e(label)}<input id="{i}" type="range" min="{lo}" max="{hi}" value="{val}"></label>'
+    col = lambda i, label, val: f'<label class="row">{e(label)}<input id="{i}" type="color" value="{val}"></label>'
+    chk = lambda i, label, on: f'<label class="row">{e(label)}<input id="{i}" type="checkbox"{" checked" if on else ""}></label>'
+    return f"""<!doctype html>
 <html lang="{t['lang']}" dir="{t['dir']}">
 <head>
 <meta charset="utf-8">
@@ -110,48 +168,73 @@ def page(t):
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" href="{up}icon-192.png">
 <link rel="apple-touch-icon" href="{up}icon-192.png">
-<meta name="theme-color" content="#b00020">
+<meta name="theme-color" content="#35267e">
 <link rel="stylesheet" href="{up}style.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<nav><strong>ID Stamp</strong><span>{switch}</span></nav>
+<div id="landing">
+<header class="top"><strong class="logo">ID Stamp</strong><nav>{switch}</nav></header>
+<main>
+<section class="hero">
+<div>
 <h1>{e(t['h1'])}</h1>
-<p class="note">{e(t['intro'])}</p>
-<label for="file">{e(t['front'])}</label>
-<input id="file" type="file" accept="image/*">
-<label for="back">{e(t['back'])}</label>
-<input id="back" type="file" accept="image/*">
+<p class="lead">{e(t['intro'])}</p>
+<div class="tabs" role="group"><button type="button" data-mode="id" aria-pressed="true">{e(t['tab_id'])}</button><button type="button" data-mode="img" aria-pressed="false">{e(t['tab_img'])}</button></div>
+<label id="drop"><input id="file" type="file" accept="image/*"><b id="drop-title">{e(t['drop_id'])}</b><span>{e(t['drop_sub'])}</span></label>
 <p id="error" role="alert"></p>
-<label for="who">{e(t['who'])}</label>
-<input id="who" type="text" dir="auto" maxlength="80" placeholder="{e(t['who_ph'])}">
-<div id="purposes">{chips}</div>
-<details><summary>{e(t['adjust'])}</summary>
-<label for="strength">{e(t['strength'])}</label>
-<input id="strength" type="range" min="20" max="80" value="45">
-<label for="size">{e(t['size'])}</label>
-<input id="size" type="range" min="20" max="50" value="32">
-</details>
-<div id="editor" hidden>
-<p><strong>{e(t['redact'])}</strong></p>
-<button id="box" type="button" aria-pressed="false">{e(t['addbox'])}</button>
-<button id="zoom" type="button" aria-pressed="false">{e(t['zoomin'])}</button>
-<div id="view" dir="ltr"><canvas id="canvas"></canvas></div>
-<button id="undo" type="button">{e(t['undo'])}</button>
-<button id="save" type="button">{e(t['save'])}</button>
-<button id="share" type="button" hidden>{e(t['share'])}</button>
-<button id="restart" type="button">{e(t['restart'])}</button>
 </div>
-<p class="note">{e(t['note'])}</p>
-<h2>{e(t['why_h'])}</h2><ul>{li(t['why'])}</ul>
-<h2>{e(t['how_h'])}</h2><ol>{li(t['how'])}</ol>
-<h2>{e(t['faq_h'])}</h2>{faq}
+<svg class="sample" viewBox="0 0 360 250" role="img" aria-label="{e(t['sample'])}">
+<g transform="rotate(-4 180 125)"><rect x="25" y="35" width="310" height="190" rx="14" fill="#fff" stroke="#17162b" stroke-width="2"/>
+<rect x="45" y="80" width="80" height="100" rx="6" fill="#dde1ec"/><circle cx="85" cy="112" r="18" fill="#9aa0bb"/><path d="M55 178c4-48 56-48 60 0z" fill="#9aa0bb"/>
+<text x="180" y="65" text-anchor="middle" font-weight="700" fill="#17162b">{e(t['sample'])}</text>
+<path d="M145 95h160M145 118h120" stroke="#c3c8da" stroke-width="10"/><rect x="145" y="138" width="160" height="18" fill="#17162b"/>
+<rect x="141" y="166" width="130" height="20" fill="#ffe14d" opacity=".8"/><path d="M145 176h120" stroke="#8289a6" stroke-width="8"/></g>
+<g transform="rotate(-14 180 135)"><rect x="55" y="112" width="250" height="46" rx="8" fill="none" stroke="#c0193c" stroke-width="4"/>
+<text x="180" y="142" text-anchor="middle" font-size="20" font-weight="800" fill="#c0193c">{e(t['sample_stamp'])}</text></g>
+</svg>
+</section>
+<section class="band"><h2>{e(t['how_h'])}</h2><ol class="steps">{li(t['how'])}</ol></section>
+<section><h2>{e(t['why_h'])}</h2><ul class="why">{li(t['why'])}</ul></section>
+<section><h2>{e(t['faq_h'])}</h2>{faq}</section>
+</main>
 <footer><a href="{SOURCE}">{e(t['source'])}</a></footer>
+</div>
+
+<div id="editor" hidden>
+<header class="bar">
+<button id="close" type="button">{e(t['back_btn'])}</button>
+<span class="group"><button id="undo" type="button">{e(t['undo'])}</button><button id="redo" type="button">{e(t['redo'])}</button></span>
+<span class="group" dir="ltr"><button id="zout" type="button" aria-label="{e(t['zout'])}">−</button><button id="fit" type="button">{e(t['fit'])}</button><button id="zin" type="button" aria-label="{e(t['zin'])}">+</button><output id="zoomval"></output></span>
+<span class="group end"><button id="share" type="button" hidden>{e(t['share'])}</button><button id="save" type="button" class="primary">{e(t['save'])}</button></span>
+</header>
+<div class="tools">{tools}</div>
+<div id="stage" dir="ltr"><canvas id="canvas"></canvas></div>
+<aside class="panel">
+<p id="tip"></p>
+<p id="msg" role="alert"></p>
+<div id="p-shape" hidden>
+<div id="p-rect">{chk('dofill', t['fill'], False)}{col('fillc', t['fill'], '#ffe14d')}{rng('fillo', t['opacity'], 10, 100, 40)}{chk('doborder', t['border'], True)}{col('strokec', t['border'], '#c0193c')}{rng('strokew', t['thickness'], 1, 30, 6)}</div>
+<div id="p-highlight">{col('hic', t['color'], '#ffe14d')}</div>
+<div id="p-text"><label>{e(t['words'])}<input id="words" type="text" dir="auto" maxlength="120"></label>{col('textc', t['color'], '#17162b')}{rng('texts', t['size'], 15, 150, 45)}</div>
+<button id="del" type="button">{e(t['delete'])}</button>
+</div>
+<div id="p-stamp">
+<h2 id="stamp-title">{e(t['stamp_h'])}</h2>
+<label><span id="who-label">{e(t['who'])}</span><input id="who" type="text" dir="auto" maxlength="80" placeholder="{e(t['who_ph'])}"></label>
+<div id="purposes">{chips}</div>
+<label>{e(t['style'])}<select id="style"><option value="repeat">{e(t['repeat'])}</option><option value="single">{e(t['single'])}</option><option value="off">{e(t['off'])}</option></select></label>
+{col('stampc', t['color'], '#c0193c')}{rng('strength', t['strength'], 15, 100, 45)}{rng('size', t['size'], 15, 90, 32)}{rng('angle', t['angle'], -90, 90, -25)}
+<label id="backwrap" class="filebtn">{e(t['addback'])}<input id="back" type="file" accept="image/*"></label>
+</div>
+<p class="small">{e(t['note'])}</p>
+</aside>
+</div>
 <script type="application/json" id="strings">{strings}</script>
 <script src="{up}app.js"></script>
 </body>
 </html>
-'''
+"""
 
 (ROOT / 'ur').mkdir(exist_ok=True)
 (ROOT / 'index.html').write_text(page(EN), encoding='utf-8')
