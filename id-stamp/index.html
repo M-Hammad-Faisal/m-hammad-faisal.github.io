@@ -14,9 +14,10 @@ input,button{font:inherit;box-sizing:border-box}
 input[type=text],input[type=file],input[type=range]{width:100%}
 input[type=text]{padding:10px}
 button{padding:10px 14px;margin:8px 8px 0 0}
-canvas{max-width:100%;height:auto;touch-action:none;border:1px solid #888;margin-top:12px}
+canvas{max-width:100%;height:auto;border:1px solid #888;margin-top:12px}
 .note{font-size:.9rem;opacity:.8}
 #error{color:#c00}
+canvas.drawing{touch-action:none;cursor:crosshair;outline:3px solid #b00020}
 </style>
 </head>
 <body>
@@ -34,7 +35,8 @@ canvas{max-width:100%;height:auto;touch-action:none;border:1px solid #888;margin
 <input id="strength" type="range" min="20" max="80" value="45">
 
 <div id="editor" hidden>
-<p><strong>3. Drag on the image to black out details.</strong></p>
+<p><strong>3. To hide details, tap the button, then drag on the image.</strong></p>
+<button id="box" type="button" aria-pressed="false">Add black box</button><br>
 <canvas id="canvas"></canvas><br>
 <button id="undo" type="button">Undo black box</button>
 <button id="save" type="button">Download</button>
@@ -91,7 +93,7 @@ $('file').addEventListener('change', e => {
     const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
     canvas.width = Math.round(img.width * scale);
     canvas.height = Math.round(img.height * scale);
-    image = img; boxes = []; draft = start = null;
+    image = img; boxes = []; setDrawing(false);
     $('error').textContent = '';
     $('editor').hidden = false;
     render();
@@ -113,10 +115,18 @@ function point(e) {
 }
 const rect = (a, b) => ({x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y)});
 
-canvas.addEventListener('pointerdown', e => { start = point(e); canvas.setPointerCapture(e.pointerId); });
+function setDrawing(on) {
+  canvas.classList.toggle('drawing', on);
+  $('box').setAttribute('aria-pressed', on);
+  $('box').textContent = on ? 'Cancel black box' : 'Add black box';
+  if (!on) start = draft = null;
+}
+$('box').addEventListener('click', () => { setDrawing(!canvas.classList.contains('drawing')); render(); });
+
+canvas.addEventListener('pointerdown', e => { if (!canvas.classList.contains('drawing')) return; start = point(e); canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove', e => { if (start) { draft = rect(start, point(e)); render(); } });
 canvas.addEventListener('pointerup', () => {
-  if (draft && draft.w > 4 && draft.h > 4) boxes.push(draft);
+  if (draft && draft.w > 4 && draft.h > 4) { boxes.push(draft); setDrawing(false); }
   start = draft = null; render();
 });
 canvas.addEventListener('pointercancel', () => { start = draft = null; render(); });
