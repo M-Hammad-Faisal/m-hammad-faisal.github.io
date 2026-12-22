@@ -188,8 +188,9 @@ def page(t):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}icon-512.png">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="icon" href="{up}icon-192.png">
-<link rel="apple-touch-icon" href="{up}icon-192.png">
+<link rel="icon" href="{up}favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" href="{up}icon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="{up}icon-180.png?v=2">
 <meta name="theme-color" content="#35267e">
 <link rel="stylesheet" href="{up}style.css">
 <script type="application/ld+json">{ld}</script>

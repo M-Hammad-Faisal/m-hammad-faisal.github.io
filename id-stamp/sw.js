@@ -1,5 +1,5 @@
-const CACHE = 'id-stamp-v6';
-const FILES = ['./', 'ur/', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'id-stamp-v7';
+const FILES = ['./', 'ur/', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
